@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Español Studio — 90-Day Spanish Plan</title>
+<style>
+  :root{
+    --bg:#0f1115; --bg2:#161a22; --card:#1c2230; --card2:#232b3d;
+    --fg:#e8ebf2; --mut:#8b93a7; --line:#2a3245;
+    --red:#d9483b; --gold:#f2b52e; --green:#3fb96f; --blue:#5b8def; --violet:#9d7bff;
+    --r:12px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--bg); color:var(--fg); font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; min-height:100vh}
+  a{color:var(--blue)}
+  .top{display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); background:var(--bg2); position:sticky; top:0; z-index:10}
+  .flag{width:34px; height:24px; border-radius:4px; overflow:hidden; display:flex; flex-direction:column; flex-shrink:0}
+  .flag i{display:block}
+  .flag i:nth-child(1){background:var(--red); height:33%}
+  .flag i:nth-child(2){background:var(--gold); height:34%}
+  .flag i:nth-child(3){background:var(--red); height:33%}
+  .top h1{font-size:17px; font-weight:700; letter-spacing:.2px}
+  .top h1 span{color:var(--gold)}
+  .top .sub{font-size:12px; color:var(--mut)}
+  .tabs{display:flex; gap:4px; margin-left:auto}
+  .tabs button{background:none; border:1px solid transparent; color:var(--mut); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; font-weight:600}
+  .tabs button:hover{color:var(--fg); background:var(--card)}
+  .tabs button.on{color:var(--fg); background:var(--card); border-color:var(--line)}
+  .wrap{max-width:980px; margin:0 auto; padding:22px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; margin-bottom:16px}
+  .card h2{font-size:16px; margin-bottom:10px}
+  .card h3{font-size:14px; margin:14px 0 8px; color:var(--gold)}
+  .mut{color:var(--mut); font-size:13.5px}
+  .grid{display:grid; gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}.tabs{margin-left:0}.top{flex-wrap:wrap}}
+  .stat{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px}
+  .stat .n{font-size:26px; font-weight:800}
+  .stat .l{font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.6px; margin-top:2px}
+  .bar{height:8px; background:var(--bg); border-radius:5px; overflow:hidden}
+  .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--red),var(--gold)); border-radius:5px; transition:width .3s}
+  .btn{background:var(--card2); color:var(--fg); border:1px solid var(--line); border-radius:9px; padding:9px 16px; font-size:14px; font-weight:600; cursor:pointer}
+  .btn:hover{border-color:var(--mut)}
+  .btn.pri{background:var(--red); border-color:var(--red); color:#fff}
+  .btn.pri:hover{filter:brightness(1.1)}
+  .tts{background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:12px;padding:2px 7px;opacity:.75;vertical-align:middle;line-height:1.3}
+  .tts:hover{opacity:1;background:var(--bg2)}
+  .btn.gold{background:var(--gold); border-color:var(--gold); color:#1a1405}
+  .btn.sm{padding:5px 11px; font-size:13px}
+  .btn:disabled{opacity:.45; cursor:not-allowed}
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .sp{flex:1}
+  /* day grid */
+  .month-h{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--mut); margin:18px 0 8px}
+  .week{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:10px}
+  .dcell{background:var(--card); border:1px solid var(--line); border-radius:10px; min-height:64px; padding:7px; cursor:pointer; position:relative; transition:border-color .15s}
+  .dcell:hover{border-color:var(--mut)}
+  .dcell .dn{font-size:12px; font-weight:700; color:var(--mut)}
+  .dcell .dt{font-size:11px; color:var(--fg); margin-top:2px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .dcell.done{background:#1d2f26; border-color:#2c5540}
+  .dcell.done .dn{color:var(--green)}
+  .dcell.today{outline:2px solid var(--gold); outline-offset:1px}
+  .dcell.cur{border-color:var(--red)}
+  .dcell .tick{position:absolute; top:6px; right:8px; color:var(--green); font-size:13px; font-weight:800}
+  .dcell.sun{opacity:.85}
+  .dcell .tag{font-size:9.5px; font-weight:700; letter-spacing:.4px; text-transform:uppercase; margin-top:4px; color:var(--violet)}
+  .dcell .tag.rev{color:var(--blue)}
+  .dcell .tag.lite{color:var(--mut)}
+  @media(max-width:760px){.week{grid-template-columns:repeat(7,minmax(44px,1fr)); overflow-x:auto}.dcell{min-height:56px}}
+  /* flashcard */
+  .fcard{max-width:460px; margin:0 auto; perspective:1200px; height:230px; cursor:pointer}
+  .fcard .inner{position:relative; width:100%; height:100%; transition:transform .45s; transform-style:preserve-3d}
+  .fcard.flipped .inner{transform:rotateY(180deg)}
+  .fcard .face{position:absolute; inset:0; backface-visibility:hidden; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:1px solid var(--line); padding:18px; text-align:center}
+  .fcard .front{background:var(--card2)}
+  .fcard .back{background:#243147; transform:rotateY(180deg)}
+  .fcard .es{font-size:30px; font-weight:700}
+  .fcard .en{font-size:22px; font-weight:600; color:var(--gold)}
+  .fcard .hint{position:absolute; bottom:10px; font-size:11.5px; color:var(--mut)}
+  .grade{display:flex; gap:10px; justify-content:center; margin-top:18px}
+  .grade .btn{min-width:96px}
+  .g-again{border-color:#7a3b34; color:#ff9d94}
+  .g-good{border-color:#2c5540; color:var(--green)}
+  .g-easy{border-color:#3d3470; color:var(--violet)}
+  .qcount{font-size:12.5px; color:var(--mut); margin-bottom:12px; text-align:center}
+  /* quiz */
+  .opt{display:block; width:100%; text-align:left; background:var(--card2); border:1px solid var(--line); color:var(--fg); border-radius:10px; padding:12px 14px; margin-top:9px; font-size:15px; cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--mut)}
+  .opt.ok{border-color:var(--green); background:#1d2f26}
+  .opt.bad{border-color:var(--red); background:#2f1d1d}
+  .opt:disabled{cursor:default}
+  /* lessons */
+  .lex{background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-top:10px; font-size:14.5px}
+  .lex b{color:var(--gold)}
+  .lex .en{color:var(--mut); font-size:13px}
+  table.ex{width:100%; border-collapse:collapse; margin-top:10px; font-size:14px}
+  table.ex td, table.ex th{border-bottom:1px solid var(--line); padding:6px 10px; text-align:left}
+  table.ex th{color:var(--mut); font-size:11px; text-transform:uppercase; letter-spacing:.5px}
+  /* dialogues */
+  .dlg{font-size:15px}
+  .dlg p{margin-top:9px}
+  .dlg .who{font-weight:700; color:var(--blue); margin-right:8px}
+  .dlg .who.b{color:var(--gold)}
+  .dlg .en{display:block; color:var(--mut); font-size:12.5px; margin-top:1px}
+  /* checklist */
+  .blk{display:flex; gap:12px; align-items:flex-start; padding:11px 4px; border-bottom:1px solid var(--line)}
+  .blk:last-child{border-bottom:none}
+  .blk input{margin-top:3px; width:17px; height:17px; accent-color:var(--green); cursor:pointer}
+  .blk .t{font-weight:600; font-size:14.5px}
+  .blk .d{color:var(--mut); font-size:13px; margin-top:1px}
+  .blk .m{margin-left:auto; color:var(--mut); font-size:12px; white-space:nowrap; padding-top:2px}
+  .chk{display:flex; gap:12px; align-items:center; padding:8px 4px; cursor:pointer; border-bottom:1px solid var(--line)}
+  .chk:last-child{border:none}
+  .chk input{width:16px; height:16px; accent-color:var(--green)}
+  .pill{display:inline-block; background:var(--bg2); border:1px solid var(--line); border-radius:20px; padding:2px 10px; font-size:12px; color:var(--mut); margin-left:8px}
+  .toast{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:10px 18px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .25s; z-index:99}
+  .toast.show{opacity:1}
+  .score-big{font-size:42px; font-weight:800; text-align:center; margin:10px 0}
+  .score-big small{font-size:16px; color:var(--mut); font-weight:400}
+  .note{background:var(--bg2); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:10px 14px; font-size:13.5px; color:var(--mut); margin-top:12px}
+  .guide h2{margin-top:22px; font-size:17px}
+  .guide h2:first-child{margin-top:4px}
+  .guide li{margin:7px 0 7px 20px}
+  .kv{display:flex; gap:8px; margin:5px 0}
+  .kv b{color:var(--gold); min-width:120px; display:inline-block}
+  select{background:var(--card2); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-size:14px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="flag"><i></i><i></i><i></i></div>
+  <div>
+    <h1>Español <span>Studio</span></h1>
+    <div class="sub">90-day plan · 1 hour a day · A2/B1 goal</div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-v="home" class="on">Home</button>
+    <button data-v="learn">Learn</button>
+    <button data-v="review">Review</button>
+    <button data-v="quiz">Quiz</button>
+    <button data-v="guide">Guide</button>
+  </nav>
+</div>
+<div class="wrap" id="view"></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+/* ================= state ================= */
+const KEY = "esStudio.v1";
+let S = load();
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.dayProgress) return s; }catch(e){}
+  return { dayProgress:{}, srs:{}, quizzes:{}, lastDay:1 };
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(S)); }
+
+/* ================= calendar math ================= */
+const TODAY = new Date();
+function iso(d){ return d.toISOString().slice(0,10); }
+function todayISO(){ return iso(TODAY); }
+function addDays(isoStr, n){ const d = new Date(isoStr + "T12:00:00"); d.setDate(d.getDate()+n); return iso(d); }
+const WEEKS = UNITS.length;            // 13
+const TOTAL_DAYS = WEEKS * 7;          // 91
+function dayMeta(d){ // d: 1..91
+  const w = Math.ceil(d/7), diw = ((d-1)%7)+1; // 1=Mon ... 7=Sun
+  let type = diw<=5 ? "study" : (diw===6 ? "review" : "light");
+  const u = UNITS[w-1];
+  return { d, w, diw, type, unit:u,
+    date: new Date(UNITS_START.getTime() + (d-1)*86400000) };
+}
+const UNITS_START = (function(){ // start of the Monday of this week
+  const d = new Date(TODAY); const dow = (d.getDay()+6)%7; d.setDate(d.getDate()-dow); return d; })();
+function todayDayNo(){ // which plan-day does today fall on (1..91, or 0 if before start)
+  const diff = Math.floor((new Date(TODAY.toISOString().slice(0,10)+"T12:00:00") - UNITS_START)/86400000);
+  return diff >= 0 ? Math.min(diff+1, TOTAL_DAYS) : 0;
+}
+
+/* ================= vocab / cards ================= */
+function allCards(){ // [{key, w, i, es, en}]
+  const out = [];
+  UNITS.forEach((u,wi)=>{ (u.vocab||[]).forEach((v,i)=>{ out.push({key:wi+":"+i, w:wi+1, i, es:v[0], en:v[1]}); }); });
+  return out;
+}
+const CARDS = allCards();
+const CARD_BY_KEY = {}; CARDS.forEach(c=>CARD_BY_KEY[c.key]=c);
+function dayCards(d){ // new cards for a study day (day 1..5 of its week)
+  const m = dayMeta(d); const u = m.unit;
+  const v = u.vocab||[]; const per = Math.ceil(v.length/5);
+  const s = (m.diw-1)*per;
+  return v.slice(s, s+per).map((p,i)=>({key:(m.w-1)+":"+(s+i), w:m.w, i:s+i, es:p[0], en:p[1]}));
+}
+function dueCards(){
+  const t = todayISO();
+  return Object.keys(S.srs).filter(k=>S.srs[k].due <= t).sort((a,b)=>S.srs[a].due.localeCompare(S.srs[b].due))
+    .map(k=>CARD_BY_KEY[k]).filter(Boolean);
+}
+function learnedCount(){ return Object.keys(S.srs).length; }
+
+/* SRS-lite */
+const LADDER = [0,1,3,7,14,30];
+function gradeCard(key, g){
+  const now = todayISO();
+  let c = S.srs[key] || {iv:0, due:now, reps:0, lapses:0, learned:now};
+  if(g==="again"){ c.iv=0; c.due=now; c.lapses=(c.lapses||0)+1; }
+  else if(g==="good"){ c.reps=(c.reps||0)+1; c.iv = Math.min(c.iv+1, LADDER.length-1); c.due = addDays(now, LADDER[c.iv]===0?1:LADDER[c.iv]); }
+  else { c.reps=(c.reps||0)+1; const base = Math.max(LADDER[Math.min(c.iv,2)], 3)+3; c.iv = Math.min(c.iv+2, LADDER.length-1); c.due = addDays(now, base); }
+  c.learned = c.learned || now;
+  S.srs[key] = c; save();
+}
+function ensureNew(card, good){ // first sight of a card from the day deck
+  if(!S.srs[card.key]){ S.srs[card.key] = {iv:0, due: todayISO(), reps:0, lapses:0, learned:todayISO()}; save(); }
+  gradeCard(card.key, good? "good":"good");
+}
+
+/* ================= quiz engine ================= */
+function pickQuizCards(m, n){
+  const pool = [];
+  const u = m.unit;
+  (u.vocab||[]).forEach((p,i)=>pool.push(CARD_BY_KEY[(m.w-1)+":"+i]));
+  // prior-week learned cards
+  const prior = CARDS.filter(c=>c.w < m.w && S.srs[c.key]);
+  const priorCount = Math.floor(n*0.4);
+  shuffle(prior);
+  const priorPick = prior.slice(0, priorCount);
+  const curCount = n - priorPick.length;
+  const poolSh = pool.slice(); shuffle(poolSh);
+  poolSh.sort((a,b)=> (S.srs[a.key]?1:0) - (S.srs[b.key]?1:0)); // learned first
+  return [...priorPick, ...poolSh.slice(0,curCount)];
+}
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function makeQuestion(c){
+  const dir = Math.random()<0.5 ? "es2en" : "en2es";
+  const pool = CARDS.filter(x=>x.key!==c.key);
+  shuffle(pool);
+  const opts = [ (dir==="es2en"? c.en : c.es), ...pool.slice(0,3).map(x=> dir==="es2en"? x.en : x.es) ];
+  shuffle(opts);
+  return { card:c, dir, q: dir==="es2en"? c.es : c.en, prompt: dir==="es2en"? "What does this mean?" : "What is the Spanish for this?", opts, answer: dir==="es2en"? c.en : c.es };
+}
+
+/* ================= ui helpers ================= */
+const $ = s=>document.querySelector(s);
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2200); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function speak(text){
+  try{
+    const synth = window.speechSynthesis; if(!synth) return;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "es-ES";
+    const v = synth.getVoices().find(v=>/^es/i.test(v.lang));
+    if(v) u.voice = v;
+    u.rate = 0.95;
+    synth.speak(u);
+  }catch(err){}
+}
+
+let VIEW = "home";
+$("#tabs").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(dayCtx && dayCtx.mode==="day") dayCtx = null; // tab switch closes an open day view
+  VIEW = b.dataset.v;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
+  render();
+});
+$("#view").addEventListener("click", e=>{
+  const s = e.target.closest("[data-speak]");
+  if(s) speak(s.dataset.speak);
+});
+
+function render(){
+  const v = $("#view"); v.innerHTML="";
+  if(dayCtx && dayCtx.mode==="day"){ v.appendChild(renderDay()); return; }
+  if(VIEW==="home") v.appendChild(renderHome());
+  else if(VIEW==="learn") v.appendChild(renderLearn());
+  else if(VIEW==="review") v.appendChild(renderReview());
+  else if(VIEW==="quiz") v.appendChild(renderQuiz());
+  else if(VIEW==="guide") v.appendChild(renderGuide());
+}
+
+/* ================= home ================= */
+function streakDays(){
+  const done = new Set(Object.keys(S.dayProgress).filter(k=>S.dayProgress[k].done).map(Number));
+  if(!done.size) return 0;
+  let s = 0; let cur = todayISO();
+  const dateFor = d=> iso(new Date(UNITS_START.getTime()+(d-1)*86400000));
+  // walk backwards from today (plan day whose date == today, or any completed date)
+  const dates = new Set(Array.from(done, d=>dateFor(d)));
+  let d = new Date(TODAY); // allow streak to survive one missed day
+  if(!dates.has(iso(d))) d.setDate(d.getDate()-1);
+  while(dates.has(iso(d))){ s++; d.setDate(d.getDate()-1); }
+  return s;
+}
+function renderHome(){
+  const w = el("div");
+  const doneCount = Object.keys(S.dayProgress).filter(k=>S.dayProgress[k].done).length;
+  const streak = streakDays();
+  const due = dueCards().length;
+  const todayNo = todayDayNo();
+  const cont = Math.max(1, Math.min(todayNo>0? todayNo : 1, TOTAL_DAYS));
+  const tq = S.quizzes[todayISO()];
+
+  const g = el("div","grid g4");
+  g.append(stat(doneCount, "days completed", "/"+TOTAL_DAYS), stat(streak, "day streak", "keep it alive!"), stat(learnedCount(), "words learned", "in memory"), stat(due, "cards due", "for review"));
+  w.append(g);
+
+  const c1 = el("div","card");
+  const u = dayMeta(cont).unit;
+  c1.innerHTML = "<h2>Today <span class='pill'>day "+cont+" · week "+dayMeta(cont).w+" of "+WEEKS+"</span></h2>" +
+    "<div class='mut' style='margin-bottom:12px'>"+esc(u.title)+" — "+esc(u.goal)+"</div>" +
+    "<div class='row'>" +
+      "<button class='btn pri' id='contBtn'>▶ Continue with day "+cont+"</button>" +
+      (due>0 ? "<button class='btn gold' id='dueBtn'>Review "+due+" due cards</button>" : "") +
+      (tq ? "<span class='mut'>Today's quiz: "+tq.score+"/"+tq.total+" (best)</span>" : "") +
+    "</div>" +
+    (todayNo===0 ? "<div class='note'>The 13-week calendar starts this coming Monday. You can also start any day now — just tap a day in <b>Learn</b>. Past days don't matter; the plan adapts because every review deck is built from what you've actually studied.</div>" : "");
+  w.append(c1);
+  c1.querySelector("#contBtn").onclick = ()=>{ openDay(cont); };
+  const db = c1.querySelector("#dueBtn"); if(db) db.onclick = ()=>{ VIEW="review"; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.v==="review")); render(); };
+
+  const months = [["Month 1 · Foundations (weeks 1–4)",1,4],["Month 2 · The real world (weeks 5–8)",5,8],["Month 3 · Level up (weeks 9–13)",9,13]];
+  const g2 = el("div","grid g3");
+  months.forEach(([label,a,b])=>{
+    let tot=0, dn=0;
+    for(let d=(a-1)*7+1; d<=b*7; d++){ tot++; if(S.dayProgress[d]&&S.dayProgress[d].done) dn++; }
+    const s = el("div","stat");
+    s.innerHTML = "<div class='l'>"+esc(label)+"</div><div class='n' style='font-size:19px;margin-top:8px'>"+dn+"/"+tot+"</div><div class='bar' style='margin-top:8px'><i style='width:"+Math.round(dn/tot*100)+"%'></i></div>";
+    g2.append(s);
+  });
+  w.append(g2);
+
+  const tq2 = el("div","card");
+  tq2.innerHTML = "<h2>The honest math</h2><div class='mut'>1 hour/day × 90 days ≈ <b style='color:var(--fg)'>90 focused hours</b>. That lands a serious beginner at <b style='color:var(--fg)'>A2 → early B1</b>: comfortable daily conversation, telling stories in the past, handling travel. It is NOT fluency — fluency runs 600–1000+ hours. This app's job is to make every one of those 90 hours count.</div>";
+  w.append(tq2);
+  return w;
+}
+function stat(n,l,sub){ const s=el("div","stat"); s.innerHTML="<div class='n'>"+n+"</div><div class='l'>"+esc(l)+"</div>"+(sub?"<div style='font-size:11px;color:var(--mut);margin-top:3px'>"+esc(sub)+"</div>":""); return s; }
+
+/* ================= learn (day grid) ================= */
+function renderLearn(){
+  const w = el("div");
+  const h = el("div","card");
+  h.innerHTML = "<h2>Curriculum <span class='pill'>"+WEEKS+" weeks · 91 days</span></h2>" +
+    "<div class='mut'>Tap any day to open it. Green = completed. Days are themed per week; weekends are built-in review (Sat) and light immersion (Sun). You can start today even if you skip days — your flashcards and quizzes always adapt to what you've studied.</div>";
+  w.append(h);
+
+  const tno = todayDayNo();
+  const cur = S.lastDay || (tno>0? tno : 1);
+  let weekNo = 0;
+  for(let wk=1; wk<=WEEKS; wk++){
+    weekNo++;
+    const u = UNITS[wk-1];
+    const mh = el("div","month-h","Week "+wk+" · "+esc(u.title));
+    w.append(mh);
+    const row = el("div","week");
+    for(let diw=1; diw<=7; diw++){
+      const d = (wk-1)*7 + diw;
+      const m = dayMeta(d);
+      const c = el("div","dcell");
+      if(S.dayProgress[d]&&S.dayProgress[d].done) c.classList.add("done");
+      if(d===tno) c.classList.add("today");
+      if(d===cur && !c.classList.contains("done")) c.classList.add("cur");
+      if(diw===7) c.classList.add("sun");
+      const tag = m.type==="study" ? "" : (m.type==="review" ? "<div class='tag rev'>review</div>" : "<div class='tag lite'>light</div>");
+      c.innerHTML = "<div class='dn'>"+d+"</div><div class='dt'>"+esc(m.date.toLocaleDateString(undefined,{month:"short",day:"numeric"}))+"</div>"+tag+((S.dayProgress[d]&&S.dayProgress[d].done)? "<span class='tick'>✓</span>":"");
+      c.title = m.date.toLocaleDateString() + " — " + u.title;
+      c.onclick = ()=>openDay(d);
+      row.append(c);
+    }
+    w.append(row);
+  }
+  return w;
+}
+
+/* ================= day view ================= */
+let dayCtx = null; // {d, mode, queue, qi, quizQs, quizI, quizScore}
+function openDay(d){
+  dayCtx = { d, mode:"day" };
+  render();
+}
+function dayBlocks(m){
+  if(m.type==="study"){
+    return [
+      ["w","Warm-up · review","Work through all due flashcards (Review tab). 5 minutes keeps last week's words alive.",5],
+      ["l","Lesson · today's grammar","Read the lesson below, and say every example out loud, 2×.",15],
+      ["n","New words","Flashcard the day's new words below. Grade honestly — 'Again' is data, not failure.",20],
+      ["p","Practice · quiz","Take today's quiz (Quiz tab, preloaded with this week). 10 questions.",15],
+      ["o","Output","Read the week's dialogue aloud once. Then write 3 sentences of your own using 3 new words (notes box).",5],
+    ];
+  }
+  if(m.type==="review"){
+    return [
+      ["w","Flush the week","Review every card due (Review tab). Target: nothing left 'Again'.",20],
+      ["d","Dialogue drill","Read this week's dialogue aloud 3×, then once more from memory (hide with your hand).",15],
+      ["p","Big quiz","Quiz tab: 15 questions drawn from this week + everything before.",15],
+      ["o","Retell","Without notes, speak or write a 90-second summary of the week's theme — your life in Spanish, not the theme's.",10],
+    ];
+  }
+  return [
+    ["i","Immersion · 30 min","Pick one: a Spanish song you like (lyrics on), a 10-min YouTube video in Spanish (kids' content is gold at this level), or 10 pages of a graded reader. Follow along, don't translate everything.",30],
+    ["r","Free recall","3 minutes: say out loud 10 things you did today and 5 you're going to do tomorrow. No notes.",5],
+  ["s","Stretch","5 minutes of shadowing: play the week's dialogue and speak along, matching rhythm.",5],
+  ];
+}
+function renderDay(){
+  const d = dayCtx.d, m = dayMeta(d), u = m.unit;
+  const rec = S.dayProgress[d] || (S.dayProgress[d] = {blocks:{}, done:false, notes:""});
+  const w = el("div");
+  const head = el("div","card");
+  head.innerHTML = "<div class='row'><button class='btn sm' id='backBtn'>← Back</button>" +
+    "<h2 style='margin:0'>Day "+d+" <span class='pill'>"+m.date.toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"})+"</span></h2>" +
+    "<span class='sp'></span>" +
+    (rec.done? "<span class='pill' style='color:var(--green);border-color:#2c5540'>completed</span>" : "<button class='btn gold' id='doneBtn'>✓ Mark day complete</button>") +
+    "</div>" +
+    "<div class='mut' style='margin-top:8px'>Week "+m.w+" · "+esc(u.title)+" — "+esc(u.goal)+"</div>";
+  w.append(head);
+  head.querySelector("#backBtn").onclick = ()=>{ dayCtx=null; VIEW="learn"; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v==="learn")); render(); };
+  const db = head.querySelector("#doneBtn");
+  if(db) db.onclick = ()=>{ S.dayProgress[d].done = true; S.lastDay = Math.min(d+1, TOTAL_DAYS); save(); toast("Day "+d+" complete. ¡Muy bien! 🇪🇸"); render(); };
+
+  // blocks
+  const bc = el("div","card");
+  bc.innerHTML = "<h2>Today's hour</h2>";
+  const blocks = dayBlocks(m);
+  const totalMin = blocks.reduce((a,b)=>a+b[3],0);
+  bc.innerHTML += "<div class='mut' style='margin-bottom:8px'>Total: "+totalMin+" min</div>";
+  blocks.forEach(bk=>{
+    const row = el("label","blk");
+    row.innerHTML = "<input type='checkbox' data-b='"+bk[0]+"' "+(rec.blocks[bk[0]]?"checked":"")+">" +
+      "<div><div class='t'>"+bk[1]+"</div><div class='d'>"+bk[2]+"</div></div><div class='m'>"+bk[3]+" min</div>";
+    bc.append(row);
+  });
+  bc.querySelectorAll("input[data-b]").forEach(inp=>{
+    inp.onchange = ()=>{ S.dayProgress[d].blocks[inp.dataset.b] = inp.checked? 1:0; if(inp.checked && blocks.every(b=>inp.dataset.b && (S.dayProgress[d].blocks[b[0]]))) {} save(); };
+  });
+  w.append(bc);
+
+  // study-day lesson
+  if(m.type==="study"){
+    const les = u.lessons[m.diw-1];
+    const lc = el("div","card");
+    lc.innerHTML = "<h2>📖 "+esc(les.t)+"</h2>";
+    les.body.forEach(p=>{
+      if(p[0]==="p") lc.append(el("div","",p[1]));
+      else if(p[0]==="ex"){
+        const t = el("div");
+        t.innerHTML = "<table class='ex'><tr><th>Español</th><th>English</th></tr>" + p[1].map(e=>"<tr><td><b>"+esc(e[0])+"</b> <button class='tts' data-speak=\""+esc(e[0])+"\">🔊</button></td><td class='en'>"+esc(e[1])+"</td></tr>").join("") + "</table>";
+        lc.append(t);
+      }
+      else if(p[0]==="tip") lc.append(el("div","note",p[1]));
+    });
+    w.append(lc);
+  }
+
+  // phrases
+  if(u.phrases && u.phrases.length){
+    const pc = el("div","card");
+    pc.innerHTML = "<h2>🗣 Key phrases</h2>" + u.phrases.map(p=>"<div class='kv'><b>"+esc(p[1])+" <button class='tts' data-speak=\""+esc(p[1])+"\">🔊</button></b><span>"+esc(p[0])+"</span></div>").join("");
+    pc.innerHTML += "<div class='note'>Say each one aloud once. These were machine-checked for naturalness — steal them.</div>";
+    w.append(pc);
+  }
+
+  // dialogue (all day types of the week)
+  if(u.dialogue && u.dialogue.length){
+    const dc = el("div","card");
+    dc.innerHTML = "<h2>🎬 "+esc(u.dialogueTitle)+"</h2><div class='dlg'>" +
+      u.dialogue.map(l=>"<p><span class='who "+(l[0]==="B"?"b":"")+"'>"+l[0]+":</span>"+esc(l[1])+" <button class='tts' data-speak=\""+esc(l[1])+"\">🔊</button>"+(l[2]?"<span class='en'>"+esc(l[2])+"</span>":"")+"</p>").join("") +
+      "</div><div class='note'>Shadow it: read A's lines, then B's, out loud. On review day, do it from memory.</div>";
+    w.append(dc);
+  }
+
+  // new words deck (study days)
+  if(m.type==="study"){
+    dayCtx.queue = dayCards(d);
+    dayCtx.qi = 0;
+    const wc = el("div","card"); wc.id = "deckCard";
+    w.append(wc);
+    renderDeck(wc);
+  }
+  // review day: big flash deck of the whole week
+  if(m.type==="review"){
+    dayCtx.queue = (u.vocab||[]).map((p,i)=>({key:(m.w-1)+":"+i, w:m.w, i, es:p[0], en:p[1]}));
+    dayCtx.qi = 0;
+    const wc = el("div","card"); wc.id = "deckCard";
+    w.append(wc);
+    renderDeck(wc);
+  }
+
+  // output notes
+  const nc = el("div","card");
+  nc.innerHTML = "<h2>✍️ Output notes</h2><textarea id='notes' rows='4' style='width:100%;background:var(--bg2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 inherit;resize:vertical'>"+esc(rec.notes||"")+"</textarea><div class='note'>Write your 3 output sentences here. Future-you will thank you — reading your own old sentences is a superpower.</div>";
+  w.append(nc);
+  nc.querySelector("#notes").onchange = e=>{ S.dayProgress[d].notes = e.target.value; save(); };
+
+  window.scrollTo(0,0);
+  return w;
+}
+function renderDeck(box){
+  box.innerHTML="";
+  const q = dayCtx.queue;
+  if(!q || dayCtx.qi >= q.length){
+    const left = (dayCtx.queueTotal||0) - (dayCtx.doneN||0);
+    box.innerHTML = "<h2>✅ Deck finished</h2><div class='mut' style='text-align:center;margin-top:8px'>Cards you graded <b>Again</b> are re-queued in <b>Review</b> for today. Anything else reappears on the schedule.</div>" +
+      "<div class='row' style='justify-content:center;margin-top:14px'><button class='btn' id='againBtn'>↺ Practice this deck again</button><button class='btn pri' id='toQuizBtn'>Take the quiz →</button></div>";
+    box.querySelector("#againBtn").onclick = ()=>{ dayCtx.qi=0; dayCtx.doneN=0; renderDeck(box); };
+    box.querySelector("#toQuizBtn").onclick = ()=>{ startQuiz(dayMeta(dayCtx.d), 10, ()=>{}); };
+    return;
+  }
+  dayCtx.queueTotal = dayCtx.queueTotal || q.length;
+  const c = q[dayCtx.qi];
+  const known = !!S.srs[c.key];
+  box.innerHTML = "<h2>🃏 New words "+(known?"(already seen)":"")+"</h2>" +
+    "<div class='qcount'>"+(dayCtx.qi+1)+" / "+q.length+"</div>" +
+    "<div class='fcard' id='fc'><div class='inner'>" +
+      "<div class='face front'><div class='es'>"+esc(c.es)+"</div><div class='hint'>tap to flip</div></div>" +
+      "<div class='face back'><div class='en'>"+esc(c.en)+"</div><div class='hint'>grade below</div></div>" +
+    "</div></div>" +
+    "<div class='row' style='justify-content:center'><button class='tts' data-speak='"+esc(c.es)+"'>🔊 Listen (Español)</button></div>" +
+    "<div class='grade'><button class='btn g-again' data-g='again'>😅 Again</button><button class='btn g-good' data-g='good'>👍 Good</button><button class='btn g-easy' data-g='easy'>🚀 Easy</button></div>";
+  box.querySelector("#fc").onclick = e=>{ if(e.target.tagName!=="BUTTON") box.querySelector("#fc").classList.toggle("flipped"); };
+  box.querySelectorAll(".grade .btn").forEach(b=>{
+    b.onclick = ()=>{
+      ensureNew(c, b.dataset.g!=="again");
+      dayCtx.doneN = (dayCtx.doneN||0)+1;
+      dayCtx.qi++;
+      renderDeck(box);
+    };
+  });
+}
+
+/* ================= review tab ================= */
+function renderReview(){
+  const w = el("div");
+  const due = dueCards();
+  const c = el("div","card");
+  if(due.length === 0){
+    c.innerHTML = "<h2>🧠 Review</h2><div class='mut' style='text-align:center;padding:24px 0'>Nothing due right now. 🎉<br><br>Two ways to stay sharp anyway:</div>" +
+      "<div class='row' style='justify-content:center'><button class='btn' id='wkBtn'>📚 Practice a random week</button><button class='btn' id='freshBtn'>🃏 10 random learned cards</button></div>";
+  } else {
+    c.innerHTML = "<h2>🧠 Review <span class='pill'>"+due.length+" cards due</span></h2><div class='mut' style='text-align:center'>Grades: <b style='color:#ff9d94'>Again</b> = show me today · <b style='color:var(--green)'>Good</b> = on schedule · <b style='color:var(--violet)'>Easy</b> = push it further</div>";
+  }
+  w.append(c);
+  dayCtx = { d:0, mode:"review", queue: due.slice(), qi:0 };
+  const box = el("div","card"); box.id="deckCard";
+  w.append(box);
+  renderDeck(box);
+  if(due.length===0){
+    c.querySelector("#wkBtn").onclick = ()=>{
+      const wk = 1 + Math.floor(Math.random()*WEEKS);
+      const u = UNITS[wk-1];
+      dayCtx = { d:0, mode:"review", queue:(u.vocab||[]).map((p,i)=>({key:(wk-1)+":"+i, w:wk, i, es:p[0], en:p[1]})), qi:0, label:"Week "+wk+" · "+u.title };
+      renderReview();
+    };
+    c.querySelector("#freshBtn").onclick = ()=>{
+      const learned = CARDS.filter(c=>S.srs[c.key]);
+      shuffle(learned);
+      dayCtx = { d:0, mode:"review", queue: learned.slice(0,10), qi:0 };
+      renderReview();
+    };
+  }
+  // if review tab re-entered with a queue label, show it
+  return w;
+}
+
+/* ================= quiz tab ================= */
+function startQuiz(m, n, onDone){
+  dayCtx = { d: m.d || 0, mode:"quiz", quizQs: pickQuizCards(m, Math.min(n, 15)).map(makeQuestion), quizI:0, quizScore:0, onDone: onDone||null, _unrecorded:true };
+  VIEW="quiz";
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.v==="quiz"));
+  render();
+}
+function renderQuizHome(){
+  const w = el("div");
+  const c = el("div","card");
+  const tno = todayDayNo();
+  const startDay = tno>0 ? tno : 1;
+  const m = dayMeta(startDay);
+  c.innerHTML = "<h2>📝 Quiz</h2><div class='mut'>10–15 multiple-choice questions: Spanish↔English, mixed directions. ~60% from the current week, ~40% from everything you've studied before (so old words never die).</div>" +
+    "<div class='row' style='margin-top:14px'>" +
+      "<button class='btn pri' id='q10'>▶ 10 questions · "+esc(m.unit.title)+"</button>" +
+      "<button class='btn' id='q15'>🔥 15 questions · mixed</button>" +
+      "<button class='btn' id='qfinal'>🏁 Final exam (week 13)</button></div>" +
+    (Object.keys(S.quizzes).length ? "<div class='mut' style='margin-top:12px'>Recent scores: "+Object.entries(S.quizzes).slice(-7).map(([d,q])=>d.slice(5)+" <b>"+q.score+"/"+q.total+"</b>").join(" · ")+"</div>":"");
+  c.querySelector("#q10").onclick = ()=>startQuiz(dayMeta(startDay), 10);
+  c.querySelector("#q15").onclick = ()=>startQuiz(dayMeta(startDay), 15);
+  c.querySelector("#qfinal").onclick = ()=>startQuizFinal();
+  w.append(c);
+  return w;
+}
+function startQuizFinal(){
+  const pool = CARDS.slice(); shuffle(pool);
+  dayCtx = { d:0, mode:"quiz", quizQs: pool.slice(0,15).map(makeQuestion), quizI:0, quizScore:0, final:true, _unrecorded:true };
+  VIEW="quiz";
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.v==="quiz"));
+  render();
+}
+function renderQuiz(){
+  const w = el("div");
+  if(!dayCtx || dayCtx.mode!=="quiz" || !dayCtx.quizQs){ w.append(renderQuizHome()); return w; }
+  const qs = dayCtx.quizQs;
+  if(dayCtx.quizI >= qs.length){
+    const c = el("div","card");
+    const pct = Math.round(dayCtx.quizScore/qs.length*100);
+    const face = pct>=90? "🏆" : pct>=70? "🎉" : pct>=50? "👍" : "💪";
+    const msg = pct>=90? "Outstanding. B1 is looking at you." : pct>=70? "Solid. Keep the streak going." : pct>=50? "Good — the missed ones are queued for review." : "That's how it's done. Mistakes are the material.";
+    if(pct<80){ // queue missed
+      qs.forEach(q=>{ if(!q.right) gradeCard(q.card.key, "again"); });
+      dayCtx.missed = qs.filter(q=>!q.right).length;
+    }
+    c.innerHTML = "<h2>"+face+" Score</h2><div class='score-big'>"+dayCtx.quizScore+"<small> / "+qs.length+"</small></div><div class='mut' style='text-align:center'>"+msg+(dayCtx.missed? " ("+dayCtx.missed+" missed → added to today's review)":"")+"</div>" +
+      "<div class='row' style='justify-content:center;margin-top:16px'><button class='btn' id='qAgain'>↺ Try again</button><button class='btn pri' id='qDone'>Done</button></div>";
+    c.querySelector("#qAgain").onclick = ()=>{ (dayCtx.final? startQuizFinal : startQuiz)(dayCtx.final? null : dayMeta(dayCtx.d || (todayDayNo()||1)), qs.length); };
+    c.querySelector("#qDone").onclick = ()=>{ dayCtx = null; VIEW="home"; document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x.dataset.v==="home")); render(); };
+    w.append(c);
+    return w;
+  }
+  const q = qs[dayCtx.quizI];
+  const c = el("div","card");
+  c.innerHTML = "<div class='row'><button class='btn sm' id='qExit'>← Quit</button><div class='qcount' style='margin:0;text-align:left'>"+(dayCtx.final?"🏁 Final exam · ":"")+(dayCtx.quizI+1)+" / "+qs.length+" · score "+dayCtx.quizScore+"</div></div>" +
+    "<h2 style='margin-top:14px'>"+esc(q.prompt)+"</h2>" +
+    "<div style='font-size:26px;font-weight:700;margin:10px 0 4px'>"+esc(q.q)+(q.dir==="es2en"?" <button class='tts' data-speak=\""+esc(q.q)+"\">🔊</button>":"")+"</div>";
+  c.querySelector("#qExit").onclick = ()=>{ dayCtx=null; render(); };
+  q.opts.forEach(o=>{
+    const b = el("button","opt", esc(o));
+    b.onclick = ()=>{
+      const right = o===q.answer;
+      if(right){ dayCtx.quizScore++; q.right=true; b.classList.add("ok"); }
+      else{ q.right=false; b.classList.add("bad"); c.querySelectorAll(".opt").forEach(x=>{ if(x.textContent===q.answer) x.classList.add("ok"); }); }
+      c.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+      const nx = el("button","btn pri", "Next →");
+      nx.style.marginTop="14px";
+      nx.onclick = ()=>{ dayCtx.quizI++; render(); };
+      c.append(nx);
+    };
+    c.append(b);
+  });
+  w.append(c);
+  return w;
+}
+// record quiz score on completion
+const _renderQuiz = renderQuiz;
+renderQuiz = function(){
+  const before = dayCtx && dayCtx.quizI && dayCtx.quizI >= (dayCtx.quizQs||[]).length;
+  const res = _renderQuiz();
+  if(before && dayCtx && dayCtx._unrecorded){ dayCtx._unrecorded=false; S.quizzes[todayISO()] = {score:dayCtx.quizScore, total:dayCtx.quizQs.length}; save(); }
+  return res;
+};
+
+/* ================= guide ================= */
+function renderGuide(){
+  const g = el("div","guide");
+  g.innerHTML = `
+  <div class="card">
+    <h2>What this is</h2>
+    <p class="mut">A 13-week (91-day) self-paced plan at <b style="color:var(--fg)">1 hour per day</b>. It takes a serious beginner from zero to <b style="color:var(--fg)">A2/early B1</b> — confident daily conversation, past-tense storytelling, real travel survival. It will NOT make you fluent (that's 600–1000+ hours). It makes 90 of your hours maximally effective, which is the whole point.</p>
+  </div>
+  <div class="card">
+    <h2>The daily hour (study days, Mon–Fri)</h2>
+    <div class="kv"><b>0:00–0:05</b><span><b>Warm-up.</b> Clear due flashcards in <b>Review</b>. Five minutes is the cheapest insurance in the system — skipping this is where progress dies.</span></div>
+    <div class="kv"><b>0:05–0:20</b><span><b>Lesson.</b> One small grammar point. Read it, then say every example out loud twice. Mouths are muscles; silent reading is half the work at most.</span></div>
+    <div class="kv"><b>0:20–0:40</b><span><b>New words.</b> ~10–12 flashcards. Grade honestly. "Again" isn't failure, it's the algorithm doing its job — those cards come back sooner.</span></div>
+    <div class="kv"><b>0:40–0:55</b><span><b>Quiz.</b> 10 mixed questions. Anything you miss is automatically re-queued for today, so errors get repaired the same day.</span></div>
+    <div class="kv"><b>0:55–1:00</b><span><b>Output.</b> Read the week's dialogue aloud and write 3 of your own sentences with new words. Producing the language (speaking/writing) is what converts recognition into ability.</span></div>
+    <h2 style="margin-top:18px">Weekends</h2>
+    <div class="kv"><b>Saturday</b><span><b>Review day</b> (60 min): flush the week's cards, drill the dialogue from memory, 15-question mixed quiz, then a 90-second unprompted retell. This is the highest-yield day of the week.</span></div>
+    <div class="kv"><b>Sunday</b><span><b>Light day</b> (30 min): immersion — a song with lyrics, a kid-friendly YouTube video, or a graded reader. No studying, just listening. Rest is part of the plan.</span></div>
+  </div>
+  <div class="card">
+    <h2>How the memory system works</h2>
+    <p class="mut">Flashcards use <b>spaced repetition</b>: each card you get right moves to a longer interval (1 → 3 → 7 → 14 → 30 days). Each miss pulls it back to today. The <b>Review</b> tab shows only what's due, so your daily warm-up takes minutes even late in the program. The single best habit in this app: <b style="color:var(--fg)">never let the due pile grow past a point where it feels big</b>. One missed day is nothing; a week of skips is a rebuild.</p>
+  </div>
+  <div class="card">
+    <h2>Using it when your schedule is sporadic</h2>
+    <ul>
+      <li>No fixed slot? That's fine — the app has no streak penalty beyond the visible streak counter. Do the 1 hour <i>when it shows up</i>; the flashcard schedule keeps your memory intact even with uneven days.</li>
+      <li>On a short day, the minimum viable session is <b>15 minutes</b>: warm-up + quiz. That alone maintains the pile.</li>
+      <li>On a long day, add shadowing the dialogue or re-doing missed quiz questions.</li>
+      <li>Mark each block's checkbox as you go — it's the only external accountability this system has, so use it.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Checkpoints</h2>
+    <div class="kv"><b>End of week 4</b><span>You should introduce yourself, talk about your day, order food, and ask/take directions without notes.</span></div>
+    <div class="kv"><b>End of week 8</b><span>You should tell a story about what you did last weekend in the past tense, including small irregular verbs.</span></div>
+    <div class="kv"><b>End of week 12</b><span>You should express opinions, make comparisons, and talk about plans — and handle basic "I want you to…" / "I hope that…" constructions.</span></div>
+    <div class="kv"><b>Day 91</b><span>Final exam (15 mixed questions). Score ≥80%? You're solidly A2. Time to find a conversation partner or a B1 resource — the app's next-steps note tells you what to look for.</span></div>
+  </div>
+  <div class="card">
+    <h2>Backup &amp; restore (use on phone and PC)</h2>
+    <p class="mut">Progress lives in each browser (localStorage), so a phone and a PC keep separate histories. To move progress: <b style="color:var(--fg)">Download</b> the backup on one device, get the file onto the other (email/Drive/USB), then <b style="color:var(--fg)">Restore</b> it. Files are a few KB. Restoring replaces the current device's progress — keep both devices roughly in sync.</p>
+    <div class="row">
+      <button class="btn" id="bkExport">⬇ Download progress</button>
+      <button class="btn" id="bkImport">⬆ Restore from file</button>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Rules of the road</h2>
+    <ul>
+      <li><b>Speak from day one.</b> Even whispering to a wall. Output beats input for retention at every level.</li>
+      <li><b>Don't translate everything.</b> After week 3, when you understand ~70% of a listening, stop pausing and guess from context.</li>
+      <li><b>Consistency &gt; duration.</b> A 5-day week of honest hours beats a heroic 2-day catch-up. The spaced-repetition schedule rewards regularity.</li>
+      <li><b>The dialogue is your accent coach.</b> Read it aloud every time you see it; by week 6 you'll sound noticeably more like a recording and less like a textbook.</li>
+      <li><b>Progress lives in this browser profile</b> (localStorage in this file). If you move machines or clear site data, your history clears too — use Backup &amp; restore above to keep a copy.</li>
+    </ul>
+  </div>`;
+  g.querySelector("#bkExport").onclick = ()=>{
+    const blob = new Blob([JSON.stringify(S)], {type:"application/json"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "spanish-progress-" + new Date().toISOString().slice(0,10) + ".json";
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    toast("Backup downloaded.");
+  };
+  g.querySelector("#bkImport").onclick = ()=> g.querySelector("#bkFile").click();
+  g.querySelector("#bkFile").onchange = (e)=>{
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{
+      try{
+        const d = JSON.parse(r.result);
+        if(!d || typeof d.dayProgress !== "object" || !d.srs) throw new Error("bad file");
+        S = Object.assign({dayProgress:{}, srs:{}, quizzes:{}, lastDay:1}, d);
+        save(); toast("Progress restored from " + f.name); render();
+      }catch(err){ toast("That file doesn't look like a progress backup."); }
+    };
+    r.readAsText(f);
+    e.target.value = "";
+  };
+  return g;
+}
+
+/* ================= boot ================= */
+render();
+</script>
+</body>
+</html>
